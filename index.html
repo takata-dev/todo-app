@@ -2,19 +2,90 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <title>To Doアプリ</title>
+  <title>タスク管理アプリ</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app">
-    <h1>To Doアプリ</h1>
+    <h1>タスク管理アプリ</h1>
 
+    <!-- 新しいタスクを入力するエリア -->
     <div class="input-area">
-      <input id="todoInput" type="text" placeholder="やることを入力" />
-      <button id="addButton">追加</button>
+      <div class="form-group">
+        <label for="taskName">タスク名</label>
+        <input id="taskName" type="text" placeholder="例：会議資料の作成" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="taskDate">日付</label>
+          <input id="taskDate" type="date" />
+        </div>
+      </div>
+
+      <!-- 15分刻みのプルダウン（script.js で選択肢を生成） -->
+      <div class="time-row">
+        <div class="form-group">
+          <label for="startTime">開始時間</label>
+          <select id="startTime"></select>
+        </div>
+        <span class="time-arrow" aria-hidden="true">→</span>
+        <div class="form-group">
+          <label for="endTime">終了時間</label>
+          <select id="endTime"></select>
+        </div>
+      </div>
+
+      <!-- よく使う時間帯をワンクリックで設定 -->
+      <div class="time-shortcuts">
+        <span class="shortcut-label">よく使う時間</span>
+        <button type="button" class="shortcut-btn" data-start="09:00" data-end="10:00">9:00〜10:00</button>
+        <button type="button" class="shortcut-btn" data-start="10:00" data-end="11:00">10:00〜11:00</button>
+        <button type="button" class="shortcut-btn" data-start="13:00" data-end="14:00">13:00〜14:00</button>
+        <button type="button" class="shortcut-btn" data-start="14:00" data-end="15:00">14:00〜15:00</button>
+      </div>
+
+      <!-- 開始時間を選んだあと、所要時間ボタンで終了時間を自動設定 -->
+      <div class="duration-shortcuts">
+        <span class="shortcut-label">所要時間</span>
+        <button type="button" class="duration-btn" data-minutes="30">30分</button>
+        <button type="button" class="duration-btn" data-minutes="60">1時間</button>
+        <button type="button" class="duration-btn" data-minutes="90">1時間30分</button>
+        <button type="button" class="duration-btn" data-minutes="120">2時間</button>
+      </div>
+
+      <div class="form-group">
+        <label for="taskStatus">進捗状況</label>
+        <select id="taskStatus">
+          <option value="not_started">未着手</option>
+          <option value="in_progress">作業中</option>
+          <option value="completed">完了</option>
+        </select>
+      </div>
+
+      <button id="addButton" type="button">タスクを追加</button>
     </div>
 
-    <ul id="todoList"></ul>
+    <!-- タスク一覧の絞り込み・日付ジャンプ -->
+    <div class="list-toolbar" id="listToolbar">
+      <div class="toolbar-top">
+        <div class="filter-group" role="group" aria-label="表示フィルター">
+          <button type="button" class="filter-btn active" data-filter="all">すべて</button>
+          <button type="button" class="filter-btn" data-filter="today">今日</button>
+          <button type="button" class="filter-btn" data-filter="week">今週</button>
+        </div>
+        <label class="hide-completed-label">
+          <input type="checkbox" id="hideCompleted" />
+          完了を隠す
+        </label>
+      </div>
+      <p class="list-summary" id="listSummary"></p>
+      <div class="date-nav" id="dateNav" hidden></div>
+      <button type="button" class="jump-today-btn" id="jumpTodayBtn" hidden>今日のタスクへ</button>
+    </div>
+
+    <!-- 日付ごとにタスクが表示されるエリア -->
+    <div id="taskList"></div>
   </div>
 
   <script src="script.js"></script>
